@@ -1,16 +1,52 @@
-# React + Vite
+# Carentings 🧸
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A toy rental platform built with React + Vite. Browse, book, and return quality toys by the week — no clutter, no commitment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Toy Shop** — browsable catalog with category filters and availability status
+- **Booking Flow** — customer booking form with EmailJS email notifications
+- **Admin Panel** — manage bookings, FB Marketplace inquiries, inventory, calendar, and blocked dates
+- **About Page** — co-founder profile page
+- **FB Inquiry Tracker** — log Facebook Marketplace messages and convert them to bookings in one click
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + Vite
+- React Router v7
+- EmailJS (booking confirmation emails)
+- Lucide React (icons)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173)
+
+## Environment Variables
+
+Create a `.env` file with your EmailJS credentials:
+
+```
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+VITE_EMAILJS_TEMPLATE_CUSTOMER=your_customer_template_id
+VITE_EMAILJS_TEMPLATE_OWNER=your_owner_template_id
+```
+
+## Project Structure
+
+```
+src/
+  pages/       # Shop, BookPage, Admin, About
+  components/  # Nav, shared UI components
+  data/        # Toy inventory and business config (store.js)
+  utils/       # EmailJS service
+```
+
+## Business Config
+
+Edit `src/data/store.js` to update your address, payment links (Venmo/PayPal/Zelle), and toy inventory.
